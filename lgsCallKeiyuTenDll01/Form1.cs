@@ -46,7 +46,7 @@ namespace lgsCallKeiyuTenDll01
             long lngIraiNo;
             bool blnReceive;
             var blnKeisanStatus = default(bool);
-            int intKeisanJouken;
+            long lngKeisanJouken;
 
 
             TextBox距離.Text = ""; 
@@ -64,12 +64,12 @@ namespace lgsCallKeiyuTenDll01
             TextBox状況.Text = "";
 
             // --20130529-- 計算条件
-            intKeisanJouken = (int)lgsTrkSvr2NETX1.lgsTrkSvr2NETX1.JoukenType.時間優先;
-            TRKSVR2NETX1.KeisanJouken = intKeisanJouken; // TR
+            lngKeisanJouken = 132020035080; // 中型車　一般道路優先　ETC使用しない
+            TRKSVR2NETX1.KeisanJouken = lngKeisanJouken; // TR
 
 
 
-            TRKSVR2NETX1.ServerComputerName = @"MR8400\lgstrksvr";  // 【1】距離計算DB　SQLSDerverインスタンス
+            TRKSVR2NETX1.ServerComputerName = @"MR8400K\lgstrksvr";  // 【1】距離計算DB　SQLSDerverインスタンス
 
             blnCond = TRKSVR2NETX1.lgsServerConnect();
             if (blnCond == true)

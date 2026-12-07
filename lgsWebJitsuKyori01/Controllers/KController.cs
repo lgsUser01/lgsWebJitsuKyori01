@@ -16,49 +16,20 @@ namespace lgsWebJitsuKyori01.Controllers
         public string Get()
         {
 
+            string? Kiten = Request.Query["f"].ToString();
+            string? Shuuten = Request.Query["t"].ToString();
+            bool blnJoukenExists = Request.Query.ContainsKey("j");
+            string? Jouken = blnJoukenExists ? Request.Query["j"].ToString() : null;
 
-
-            string Query = this.Request.GetDisplayUrl().ToString();
-
-
-
-            // ?の位置 20190528
-            int Pos = Query.IndexOf("?");
-            Query = Query.Substring(Pos, Query.Length - Pos);
-
-            // URL デコードする
-            Query = System.Web.HttpUtility.UrlDecode(Query);
-
-            Query = Query.Substring(1, Query.Length - 1);
-            var dic = new Dictionary<string, string>();
-            var apair = Query.Split('&');
-            foreach (string strpair in apair)
-            {
-                var tpair = strpair.Split('=');
-                dic.Add(tpair[0], tpair[1]);
-            }
+  
 
 
 
-            string Kiten = String.Empty;
-            try
-            {
-                Kiten = dic["f"];
-            }
-            catch
-            {
 
-            }
 
-            string Shuuten = String.Empty;
-            try
-            {
-                Shuuten = dic["t"];
-            }
-            catch
-            {
 
-            }
+
+
 
             //---------------------------------------------
             Boolean blnReceive = false;
@@ -66,8 +37,15 @@ namespace lgsWebJitsuKyori01.Controllers
             string strKyoriMeter = "";
             int intMeter = 0;
 
-            TRKSVR2NETX1.ServerComputerName = @"MR8400\lgstrksvr";  //【1】距離計算DBのSQLServerインスタンス
-            TRKSVR2NETX1.KeisanJouken = 272;                        //【2】デフォルトの計算条件値
+            TRKSVR2NETX1.ServerComputerName = @"MR8400K\lgstrksvr";  //【1】距離計算DBのSQLServerインスタンス
+            if (blnJoukenExists)
+            {
+                TRKSVR2NETX1.KeisanJouken = Convert.ToInt64(Jouken);     //【2】デフォルトの計算条件値
+            }
+            else
+            {
+                TRKSVR2NETX1.KeisanJouken = 132020035080;
+            }                       
 
             Boolean blnCond = TRKSVR2NETX1.lgsServerConnect();
             if (blnCond)

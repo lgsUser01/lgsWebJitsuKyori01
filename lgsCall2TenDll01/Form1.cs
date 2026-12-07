@@ -21,7 +21,7 @@ namespace lgsCallKeiyuTenDll01
             this.textBox起点.Text = "11214";
 
             this.textBox終点.Text = "27201";
-            this.textBoxSQL接続先.Text = @"MR8400\lgstrksvr"; // 【1】距離計算DB　SQLSDerverインスタンス
+            this.textBoxSQL接続先.Text = @"MR8400K\lgstrksvr"; // 【1】距離計算DB　SQLSDerverインスタンス
         }
 
         private void button計算実行_Click(object sender, EventArgs e)
@@ -42,7 +42,7 @@ namespace lgsCallKeiyuTenDll01
             {
                 TRKSVR2NETX1.Kiten = this.textBox起点.Text;
                 TRKSVR2NETX1.Shuuten = this.textBox終点.Text;
-                TRKSVR2NETX1.KeisanJouken = 272;            // 【2】距離計算条件
+                TRKSVR2NETX1.KeisanJouken = 132020035080;            // 【2】距離計算条件
 
                 lngIraiNo = (long)TRKSVR2NETX1.Request();
                 do

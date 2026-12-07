@@ -31,9 +31,9 @@ namespace lgsCallSocket01
 
         private void lgsInit01()
         {
-            this.textBox送信.Text = "272,13101,27127";
+            this.textBox送信.Text = "132020035080,13101,27127";
 
-            this.textBox接続先.Text = "192.168.11.24"; /// 【1】接続先IPアドレス
+            this.textBox接続先.Text = "192.168.11.23"; /// 【1】接続先IPアドレス
 
         }
 

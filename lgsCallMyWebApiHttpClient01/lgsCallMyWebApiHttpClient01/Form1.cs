@@ -32,8 +32,9 @@ namespace lgsCallMyWebApiHttpClient01
         {
             InitializeComponent();
 
-            this.textBoxSQL接続先.Text = @"MR8400\lgstrksvr";              //  【1】距離計算DB　SQLSDerverインスタンス
+            this.textBoxSQL接続先.Text = @"MR8400K\lgstrksvr";              //  【1】距離計算DB　SQLSDerverインスタンス
             this.textBoxWebApiUrl.Text = "https://localhost:5000/api/K/";   // 【2】WebAPIのURL
+            this.textBoxWebApiUrl.Text = "http://localhost/lgsWebJitsuKyori01/api/K/";
 
             this.textBox起点.Text = "13102";
             this.textBox終点.Text = "27127";

@@ -14,7 +14,7 @@
 
   <ItemGroup>
     <Reference Include="lgsTrkSvr2NETX1">
-      <HintPath>F:\lgsPAk015S\VS2022\DLL\lgsWebJitsuKyori01\NETStandard2.0DLL\lgsTrkSvr2NETX1.dll</HintPath>
+      <HintPath>..\NETStandard2.0DLL\lgsTrkSvr2NETX1.dll</HintPath>
     </Reference>
   </ItemGroup>
 

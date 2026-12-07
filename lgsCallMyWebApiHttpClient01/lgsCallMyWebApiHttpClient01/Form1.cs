@@ -19,27 +19,39 @@ namespace lgsCallMyWebApiHttpClient01
     public partial class Form1 : Form
     {
 
-    
+
 
         public class Kyori
         {
             //public string KyoriName { get; set; }
             public int KyoriMeter { get; set; }
         }
-       
+
 
         public Form1()
         {
             InitializeComponent();
 
-            this.textBoxSQL接続先.Text = @"MR8400K\lgstrksvr";              //  【1】距離計算DB　SQLSDerverインスタンス
-            this.textBoxWebApiUrl.Text = "https://localhost:5000/api/K/";   // 【2】WebAPIのURL
-            this.textBoxWebApiUrl.Text = "http://localhost/lgsWebJitsuKyori01/api/K/";
+
+            this.textBoxWebApiUrl.Text = "https://localhost:5000/api/K/";  
+
+            this.textBoxWebApiUrl.Text = "http://localhost/lgsWebJitsuKyori01/api/K/";   // 【1】WebAPIのURL
+
+
+           
 
             this.textBox起点.Text = "13102";
             this.textBox終点.Text = "27127";
 
-            
+            this.textBox起点.Text = "東京都中央区勝どき３丁目１２ー１";
+            this.textBox終点.Text = "大阪市中央区瓦町一丁目6番10号";
+
+
+
+            this.textBox距離Meter.Text = "";
+
+
+
         }
 
         private async void httpClient呼び出しToolStripMenuItem_Click(object sender, EventArgs e)
@@ -49,16 +61,20 @@ namespace lgsCallMyWebApiHttpClient01
             string F = this.textBox起点.Text;
             string T = this.textBox終点.Text;
 
-          
+
 
             string WepApiUrl = this.textBoxWebApiUrl.Text;
             string Url = WepApiUrl + "?f=" + F + "&t=" + T;
+
+            // URL
+            this.textBoxURL.Text = Url;
+
             // WebApi呼び出し
             Kyori kyori = await WebApiKyoriMeter(Url);
 
             // 結果
             this.textBox距離Meter.Text = kyori.KyoriMeter.ToString();
-           
+
 
         }
 
@@ -74,7 +90,7 @@ namespace lgsCallMyWebApiHttpClient01
             strProxyServer = "";
 
 
-           
+
             ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls11 | SecurityProtocolType.Tls12;
 
             HttpClientHandler httpClientHandler = new HttpClientHandler();
@@ -97,7 +113,7 @@ namespace lgsCallMyWebApiHttpClient01
             HttpClient client = new HttpClient(handler: httpClientHandler, disposeHandler: true);
 
 
-           
+
             Kyori kyori = null;
 
             HttpResponseMessage response = await client.GetAsync(Url);
@@ -112,9 +128,9 @@ namespace lgsCallMyWebApiHttpClient01
 
         }
 
+        private void textBox距離Meter_TextChanged(object sender, EventArgs e)
+        {
 
-      
-
-
+        }
     }
 }

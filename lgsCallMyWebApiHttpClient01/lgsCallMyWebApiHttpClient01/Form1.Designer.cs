@@ -38,14 +38,15 @@
             label1 = new System.Windows.Forms.Label();
             menuStrip1 = new System.Windows.Forms.MenuStrip();
             httpClient呼び出しToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            label7 = new System.Windows.Forms.Label();
-            textBoxSQL接続先 = new System.Windows.Forms.TextBox();
+            label4 = new System.Windows.Forms.Label();
+            label6 = new System.Windows.Forms.Label();
+            textBoxURL = new System.Windows.Forms.TextBox();
             menuStrip1.SuspendLayout();
             SuspendLayout();
             // 
             // textBoxWebApiUrl
             // 
-            textBoxWebApiUrl.Location = new System.Drawing.Point(130, 25);
+            textBoxWebApiUrl.Location = new System.Drawing.Point(92, 28);
             textBoxWebApiUrl.Margin = new System.Windows.Forms.Padding(4);
             textBoxWebApiUrl.Name = "textBoxWebApiUrl";
             textBoxWebApiUrl.Size = new System.Drawing.Size(438, 23);
@@ -63,11 +64,12 @@
             // 
             // textBox距離Meter
             // 
-            textBox距離Meter.Location = new System.Drawing.Point(127, 188);
+            textBox距離Meter.Location = new System.Drawing.Point(97, 188);
             textBox距離Meter.Margin = new System.Windows.Forms.Padding(4);
             textBox距離Meter.Name = "textBox距離Meter";
             textBox距離Meter.Size = new System.Drawing.Size(116, 23);
             textBox距離Meter.TabIndex = 58;
+            textBox距離Meter.TextChanged += textBox距離Meter_TextChanged;
             // 
             // label3
             // 
@@ -81,16 +83,16 @@
             // 
             // textBox終点
             // 
-            textBox終点.Location = new System.Drawing.Point(130, 138);
+            textBox終点.Location = new System.Drawing.Point(93, 97);
             textBox終点.Margin = new System.Windows.Forms.Padding(4);
             textBox終点.Name = "textBox終点";
-            textBox終点.Size = new System.Drawing.Size(122, 23);
+            textBox終点.Size = new System.Drawing.Size(437, 23);
             textBox終点.TabIndex = 56;
             // 
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new System.Drawing.Point(29, 138);
+            label2.Location = new System.Drawing.Point(29, 105);
             label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             label2.Name = "label2";
             label2.Size = new System.Drawing.Size(31, 15);
@@ -99,16 +101,16 @@
             // 
             // textBox起点
             // 
-            textBox起点.Location = new System.Drawing.Point(130, 90);
+            textBox起点.Location = new System.Drawing.Point(92, 61);
             textBox起点.Margin = new System.Windows.Forms.Padding(4);
             textBox起点.Name = "textBox起点";
-            textBox起点.Size = new System.Drawing.Size(123, 23);
+            textBox起点.Size = new System.Drawing.Size(438, 23);
             textBox起点.TabIndex = 54;
             // 
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new System.Drawing.Point(28, 98);
+            label1.Location = new System.Drawing.Point(29, 61);
             label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             label1.Name = "label1";
             label1.Size = new System.Drawing.Size(31, 15);
@@ -132,29 +134,38 @@
             httpClient呼び出しToolStripMenuItem.Text = "HttpClient呼び出し";
             httpClient呼び出しToolStripMenuItem.Click += httpClient呼び出しToolStripMenuItem_Click;
             // 
-            // label7
+            // label4
             // 
-            label7.AutoSize = true;
-            label7.Location = new System.Drawing.Point(14, 65);
-            label7.Name = "label7";
-            label7.Size = new System.Drawing.Size(64, 15);
-            label7.TabIndex = 66;
-            label7.Text = "SQL接続先";
+            label4.AutoSize = true;
+            label4.Location = new System.Drawing.Point(29, 141);
+            label4.Name = "label4";
+            label4.Size = new System.Drawing.Size(0, 15);
+            label4.TabIndex = 68;
             // 
-            // textBoxSQL接続先
+            // label6
             // 
-            textBoxSQL接続先.Location = new System.Drawing.Point(132, 57);
-            textBoxSQL接続先.Name = "textBoxSQL接続先";
-            textBoxSQL接続先.Size = new System.Drawing.Size(345, 23);
-            textBoxSQL接続先.TabIndex = 67;
+            label6.AutoSize = true;
+            label6.Location = new System.Drawing.Point(29, 141);
+            label6.Name = "label6";
+            label6.Size = new System.Drawing.Size(28, 15);
+            label6.TabIndex = 69;
+            label6.Text = "URL";
+            // 
+            // textBoxURL
+            // 
+            textBoxURL.Location = new System.Drawing.Point(93, 138);
+            textBoxURL.Name = "textBoxURL";
+            textBoxURL.Size = new System.Drawing.Size(701, 23);
+            textBoxURL.TabIndex = 70;
             // 
             // Form1
             // 
             AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             ClientSize = new System.Drawing.Size(825, 276);
-            Controls.Add(textBoxSQL接続先);
-            Controls.Add(label7);
+            Controls.Add(textBoxURL);
+            Controls.Add(label6);
+            Controls.Add(label4);
             Controls.Add(textBoxWebApiUrl);
             Controls.Add(label5);
             Controls.Add(textBox距離Meter);
@@ -186,8 +197,9 @@
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.MenuStrip menuStrip1;
         private System.Windows.Forms.ToolStripMenuItem httpClient呼び出しToolStripMenuItem;
-        private System.Windows.Forms.Label label7;
-        private System.Windows.Forms.TextBox textBoxSQL接続先;
+        private System.Windows.Forms.Label label4;
+        private System.Windows.Forms.Label label6;
+        private System.Windows.Forms.TextBox textBoxURL;
     }
 }
 

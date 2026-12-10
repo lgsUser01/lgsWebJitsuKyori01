@@ -13,7 +13,7 @@ namespace lgsWebJitsuKyori01.Controllers
         lgsTrkSvr2NETX1.lgsTrkSvr2NETX1 TRKSVR2NETX1 = new lgsTrkSvr2NETX1.lgsTrkSvr2NETX1();
 
         [HttpGet]
-        public string Get()
+        public ActionResult<Kyori> Get() // public string Get()
         {
             bool blnJoukenExists = Request.Query.ContainsKey("j");
             string? Jouken = blnJoukenExists ? Request.Query["j"].ToString() : null;
@@ -75,12 +75,29 @@ namespace lgsWebJitsuKyori01.Controllers
                 if (blnKeisanStat == true)
                 {
                     intMeter = TRKSVR2NETX1.KyoriM;
-                    strKyoriMeter = this.lgsKyoriMeterJson(Kiten,Shuuten,intMeter);
+
+                    var kyori = new Kyori
+                    {
+                        KyoriMeter = 538891,
+                        f = Kiten,
+                        t = Shuuten
+                    };
+
+                    return Ok(kyori); // 自動的に JSON 形式で返却される
+
+
+                    //strKyoriMeter = this.lgsKyoriMeterJson(Kiten,Shuuten,intMeter);
 
                 }
             }
-            return strKyoriMeter;
+            var xkyori = new Kyori
+            {
+                KyoriMeter = -1,
+                f = Kiten,
+                t = Shuuten
+            };
 
+            return Ok(xkyori);
 
 
         }

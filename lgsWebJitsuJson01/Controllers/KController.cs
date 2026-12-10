@@ -15,9 +15,6 @@ namespace lgsWebJitsuKyori01.Controllers
         [HttpGet]
         public string Get()
         {
-
-            string? Kiten = Request.Query["f"].ToString();
-            string? Shuuten = Request.Query["t"].ToString();
             bool blnJoukenExists = Request.Query.ContainsKey("j");
             string? Jouken = blnJoukenExists ? Request.Query["j"].ToString() : null;
 
@@ -26,10 +23,8 @@ namespace lgsWebJitsuKyori01.Controllers
 
 
 
-
-
-
-
+            string JsonText= Request.Query["json"].ToString();
+            var ask = JsonSerializer.Deserialize<Ask>(JsonText);
 
             //---------------------------------------------
             Boolean blnReceive = false;
@@ -47,8 +42,26 @@ namespace lgsWebJitsuKyori01.Controllers
                 TRKSVR2NETX1.KeisanJouken = 132020035080;
             }
 
-            Boolean blnCond = TRKSVR2NETX1.lgsServerConnect();
-            if (blnCond)
+            Boolean blnConnected = TRKSVR2NETX1.lgsServerConnect();
+
+
+
+
+
+            string? Kiten = string.Empty;
+            string? Shuuten = string.Empty;
+
+            if (ask is not null)
+            {
+                Kiten = ask.f;
+                Shuuten = ask.t;    
+
+            }
+
+           
+
+           
+            if (blnConnected)
             {
                 TRKSVR2NETX1.Kiten = Kiten;
                 TRKSVR2NETX1.Shuuten = Shuuten;
@@ -62,7 +75,7 @@ namespace lgsWebJitsuKyori01.Controllers
                 if (blnKeisanStat == true)
                 {
                     intMeter = TRKSVR2NETX1.KyoriM;
-                    strKyoriMeter = this.lgsKyoriMeterJson(intMeter);
+                    strKyoriMeter = this.lgsKyoriMeterJson(Kiten,Shuuten,intMeter);
 
                 }
             }
@@ -72,16 +85,25 @@ namespace lgsWebJitsuKyori01.Controllers
 
         }
 
+        public class Ask
+        {
+            public string f { get; set; }
+            public string t{ get; set; }
+        }
 
         public class Kyori
         {
+            public string f { get; set; }
+            public string t { get; set; }
             public int KyoriMeter { get; set; }
         }
 
-        private string lgsKyoriMeterJson(int iMeter)
+        private string lgsKyoriMeterJson(string Kiten,string Shuuten,int iMeter)
         {
             var kyori = new Kyori
             {
+                f = Kiten,
+                t = Shuuten,    
                 KyoriMeter = iMeter
             };
             string strJson = JsonSerializer.Serialize(kyori);
@@ -94,15 +116,3 @@ namespace lgsWebJitsuKyori01.Controllers
 
 }
 
-
-//using Microsoft.AspNetCore.Http;
-//using Microsoft.AspNetCore.Mvc;
-
-//namespace lgsWebJitsuJson01.Controllers
-//{
-//    [Route("api/[controller]")]
-//    [ApiController]
-//    public class KController : ControllerBase
-//    {
-//    }
-//}

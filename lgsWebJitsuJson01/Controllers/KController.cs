@@ -20,11 +20,24 @@ namespace lgsWebJitsuKyori01.Controllers
 
 
 
+            Ask[]? asks = JsonSerializer.Deserialize<Ask[]>(
+                Request.Query["json"].ToString());
+
+            if (asks is null || asks.Length == 0)
+            {
+                return BadRequest("askに1件以上指定してください。");
+            }
+
+
+            //string JsonText= Request.Query["json"].ToString();
+            //var ask = JsonSerializer.Deserialize<Ask>(JsonText);
 
 
 
-            string JsonText= Request.Query["json"].ToString();
-            var ask = JsonSerializer.Deserialize<Ask>(JsonText);
+
+
+
+
 
             //---------------------------------------------
             Boolean blnReceive = false;
@@ -42,62 +55,109 @@ namespace lgsWebJitsuKyori01.Controllers
                 TRKSVR2NETX1.KeisanJouken = 132020035080;
             }
 
-            Boolean blnConnected = TRKSVR2NETX1.lgsServerConnect();
+            //Boolean blnConnected = TRKSVR2NETX1.lgsServerConnect();
 
-
-
-
-
-            string? Kiten = string.Empty;
-            string? Shuuten = string.Empty;
-
-            if (ask is not null)
+            // 接続と計算条件の設定は、現在の処理と同様にここで行う
+            if (!TRKSVR2NETX1.lgsServerConnect())
             {
-                Kiten = ask.f;
-                Shuuten = ask.t;    
-
+                return StatusCode(StatusCodes.Status503ServiceUnavailable);
             }
 
-           
+            var results = new List<Kyori>();
 
-           
-            if (blnConnected)
+            foreach (var ask in asks)
             {
-                TRKSVR2NETX1.Kiten = Kiten;
-                TRKSVR2NETX1.Shuuten = Shuuten;
+                TRKSVR2NETX1.Kiten = ask.f;
+                TRKSVR2NETX1.Shuuten = ask.t;
 
-                long lngIraiNo = (long)TRKSVR2NETX1.Request();
+                bool received;
+                bool calculationSucceeded = false;
+                long requestNo = (long)TRKSVR2NETX1.Request();
+
                 do
                 {
-                    blnReceive = (bool)TRKSVR2NETX1.Reply(lngIraiNo, ref blnKeisanStat);
-                    System.Threading.Thread.Sleep(1);
-                } while (blnReceive == false);
-                if (blnKeisanStat == true)
-                {
-                    intMeter = TRKSVR2NETX1.KyoriM;
+                    received = (bool)TRKSVR2NETX1.Reply(
+                        requestNo, ref calculationSucceeded);
 
-                    var kyori = new Kyori
+                    if (!received)
                     {
-                        KyoriMeter = 538891,
-                        f = Kiten,
-                        t = Shuuten
-                    };
+                        System.Threading.Thread.Sleep(1);
+                    }
+                } while (!received);
 
-                    return Ok(kyori); // 自動的に JSON 形式で返却される
-
-
-                    //strKyoriMeter = this.lgsKyoriMeterJson(Kiten,Shuuten,intMeter);
-
-                }
+                results.Add(new Kyori
+                {
+                    f = ask.f,
+                    t = ask.t,
+                    KyoriMeter = calculationSucceeded
+                        ? TRKSVR2NETX1.KyoriM
+                        : -1
+                });
             }
-            var xkyori = new Kyori
-            {
-                KyoriMeter = -1,
-                f = Kiten,
-                t = Shuuten
-            };
 
-            return Ok(xkyori);
+            return Ok(results);
+
+
+
+
+
+
+
+
+
+
+
+
+            //string? Kiten = string.Empty;
+            //string? Shuuten = string.Empty;
+
+            //if (ask is not null)
+            //{
+            //    Kiten = ask.f;
+            //    Shuuten = ask.t;    
+
+            //}
+
+           
+
+           
+            //if (blnConnected)
+            //{
+            //    TRKSVR2NETX1.Kiten = Kiten;
+            //    TRKSVR2NETX1.Shuuten = Shuuten;
+
+            //    long lngIraiNo = (long)TRKSVR2NETX1.Request();
+            //    do
+            //    {
+            //        blnReceive = (bool)TRKSVR2NETX1.Reply(lngIraiNo, ref blnKeisanStat);
+            //        System.Threading.Thread.Sleep(1);
+            //    } while (blnReceive == false);
+            //    if (blnKeisanStat == true)
+            //    {
+            //        intMeter = TRKSVR2NETX1.KyoriM;
+
+            //        var kyori = new Kyori
+            //        {
+            //            KyoriMeter = 538891,
+            //            f = Kiten,
+            //            t = Shuuten
+            //        };
+
+            //        return Ok(kyori); // 自動的に JSON 形式で返却される
+
+
+            //        //strKyoriMeter = this.lgsKyoriMeterJson(Kiten,Shuuten,intMeter);
+
+            //    }
+            //}
+            //var xkyori = new Kyori
+            //{
+            //    KyoriMeter = -1,
+            //    f = Kiten,
+            //    t = Shuuten
+            //};
+
+            //return Ok(xkyori);
 
 
         }

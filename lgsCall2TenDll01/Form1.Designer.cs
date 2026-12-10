@@ -29,189 +29,175 @@ namespace lgsCallKeiyuTenDll01
         /// </summary>
         private void InitializeComponent()
         {
-            this.textBox状況 = new System.Windows.Forms.TextBox();
-            this.label5 = new System.Windows.Forms.Label();
-            this.textBox有料時間 = new System.Windows.Forms.TextBox();
-            this.textBox有料距離 = new System.Windows.Forms.TextBox();
-            this.label4 = new System.Windows.Forms.Label();
-            this.textBox時間 = new System.Windows.Forms.TextBox();
-            this.textBox距離 = new System.Windows.Forms.TextBox();
-            this.label3 = new System.Windows.Forms.Label();
-            this.label2 = new System.Windows.Forms.Label();
-            this.label1 = new System.Windows.Forms.Label();
-            this.button計算実行 = new System.Windows.Forms.Button();
-            this.textBox終点 = new System.Windows.Forms.TextBox();
-            this.label終点 = new System.Windows.Forms.Label();
-            this.textBox起点 = new System.Windows.Forms.TextBox();
-            this.Label起点 = new System.Windows.Forms.Label();
-            this.label6 = new System.Windows.Forms.Label();
-            this.textBoxSQL接続先 = new System.Windows.Forms.TextBox();
-            this.SuspendLayout();
+            textBox状況 = new TextBox();
+            label5 = new Label();
+            textBox時間 = new TextBox();
+            textBox距離 = new TextBox();
+            label3 = new Label();
+            label2 = new Label();
+            label1 = new Label();
+            button計算実行 = new Button();
+            textBox終点 = new TextBox();
+            label終点 = new Label();
+            textBox起点 = new TextBox();
+            Label起点 = new Label();
+            label6 = new Label();
+            textBoxSQL接続先 = new TextBox();
+            SuspendLayout();
             // 
             // textBox状況
             // 
-            this.textBox状況.Location = new System.Drawing.Point(160, 214);
-            this.textBox状況.Name = "textBox状況";
-            this.textBox状況.Size = new System.Drawing.Size(73, 19);
-            this.textBox状況.TabIndex = 29;
+            textBox状況.Location = new Point(187, 268);
+            textBox状況.Margin = new Padding(4, 4, 4, 4);
+            textBox状況.Name = "textBox状況";
+            textBox状況.Size = new Size(84, 23);
+            textBox状況.TabIndex = 29;
             // 
             // label5
             // 
-            this.label5.AutoSize = true;
-            this.label5.Location = new System.Drawing.Point(59, 222);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(29, 12);
-            this.label5.TabIndex = 28;
-            this.label5.Text = "状況";
-            // 
-            // textBox有料時間
-            // 
-            this.textBox有料時間.Location = new System.Drawing.Point(283, 178);
-            this.textBox有料時間.Name = "textBox有料時間";
-            this.textBox有料時間.Size = new System.Drawing.Size(82, 19);
-            this.textBox有料時間.TabIndex = 27;
-            // 
-            // textBox有料距離
-            // 
-            this.textBox有料距離.Location = new System.Drawing.Point(159, 178);
-            this.textBox有料距離.Name = "textBox有料距離";
-            this.textBox有料距離.Size = new System.Drawing.Size(87, 19);
-            this.textBox有料距離.TabIndex = 26;
-            // 
-            // label4
-            // 
-            this.label4.AutoSize = true;
-            this.label4.Location = new System.Drawing.Point(59, 185);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(53, 12);
-            this.label4.TabIndex = 25;
-            this.label4.Text = "有料道路";
+            label5.AutoSize = true;
+            label5.Location = new Point(69, 278);
+            label5.Margin = new Padding(4, 0, 4, 0);
+            label5.Name = "label5";
+            label5.Size = new Size(31, 15);
+            label5.TabIndex = 28;
+            label5.Text = "状況";
             // 
             // textBox時間
             // 
-            this.textBox時間.Location = new System.Drawing.Point(283, 153);
-            this.textBox時間.Name = "textBox時間";
-            this.textBox時間.Size = new System.Drawing.Size(85, 19);
-            this.textBox時間.TabIndex = 24;
+            textBox時間.Location = new Point(330, 191);
+            textBox時間.Margin = new Padding(4, 4, 4, 4);
+            textBox時間.Name = "textBox時間";
+            textBox時間.Size = new Size(98, 23);
+            textBox時間.TabIndex = 24;
             // 
             // textBox距離
             // 
-            this.textBox距離.Location = new System.Drawing.Point(158, 153);
-            this.textBox距離.Name = "textBox距離";
-            this.textBox距離.Size = new System.Drawing.Size(88, 19);
-            this.textBox距離.TabIndex = 23;
+            textBox距離.Location = new Point(184, 191);
+            textBox距離.Margin = new Padding(4, 4, 4, 4);
+            textBox距離.Name = "textBox距離";
+            textBox距離.Size = new Size(102, 23);
+            textBox距離.TabIndex = 23;
             // 
             // label3
             // 
-            this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(50, 153);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(53, 12);
-            this.label3.TabIndex = 22;
-            this.label3.Text = "一般道路";
+            label3.AutoSize = true;
+            label3.Location = new Point(58, 191);
+            label3.Margin = new Padding(4, 0, 4, 0);
+            label3.Name = "label3";
+            label3.Size = new Size(55, 15);
+            label3.TabIndex = 22;
+            label3.Text = "一般道路";
             // 
             // label2
             // 
-            this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(293, 125);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(29, 12);
-            this.label2.TabIndex = 21;
-            this.label2.Text = "時間";
+            label2.AutoSize = true;
+            label2.Location = new Point(342, 156);
+            label2.Margin = new Padding(4, 0, 4, 0);
+            label2.Name = "label2";
+            label2.Size = new Size(31, 15);
+            label2.TabIndex = 21;
+            label2.Text = "時間";
             // 
             // label1
             // 
-            this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(187, 125);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(29, 12);
-            this.label1.TabIndex = 20;
-            this.label1.Text = "距離";
+            label1.AutoSize = true;
+            label1.Location = new Point(218, 156);
+            label1.Margin = new Padding(4, 0, 4, 0);
+            label1.Name = "label1";
+            label1.Size = new Size(31, 15);
+            label1.TabIndex = 20;
+            label1.Text = "距離";
             // 
             // button計算実行
             // 
-            this.button計算実行.Location = new System.Drawing.Point(28, 121);
-            this.button計算実行.Name = "button計算実行";
-            this.button計算実行.Size = new System.Drawing.Size(90, 21);
-            this.button計算実行.TabIndex = 19;
-            this.button計算実行.Text = "計算実行";
-            this.button計算実行.UseVisualStyleBackColor = true;
-            this.button計算実行.Click += new System.EventHandler(this.button計算実行_Click);
+            button計算実行.Location = new Point(33, 151);
+            button計算実行.Margin = new Padding(4, 4, 4, 4);
+            button計算実行.Name = "button計算実行";
+            button計算実行.Size = new Size(105, 26);
+            button計算実行.TabIndex = 19;
+            button計算実行.Text = "計算実行";
+            button計算実行.UseVisualStyleBackColor = true;
+            button計算実行.Click += button計算実行_Click;
             // 
             // textBox終点
             // 
-            this.textBox終点.Location = new System.Drawing.Point(75, 85);
-            this.textBox終点.Name = "textBox終点";
-            this.textBox終点.Size = new System.Drawing.Size(261, 19);
-            this.textBox終点.TabIndex = 18;
+            textBox終点.Location = new Point(88, 106);
+            textBox終点.Margin = new Padding(4, 4, 4, 4);
+            textBox終点.Name = "textBox終点";
+            textBox終点.Size = new Size(304, 23);
+            textBox終点.TabIndex = 18;
             // 
             // label終点
             // 
-            this.label終点.AutoSize = true;
-            this.label終点.Location = new System.Drawing.Point(26, 92);
-            this.label終点.Name = "label終点";
-            this.label終点.Size = new System.Drawing.Size(29, 12);
-            this.label終点.TabIndex = 17;
-            this.label終点.Text = "終点";
+            label終点.AutoSize = true;
+            label終点.Location = new Point(30, 115);
+            label終点.Margin = new Padding(4, 0, 4, 0);
+            label終点.Name = "label終点";
+            label終点.Size = new Size(31, 15);
+            label終点.TabIndex = 17;
+            label終点.Text = "終点";
             // 
             // textBox起点
             // 
-            this.textBox起点.Location = new System.Drawing.Point(75, 53);
-            this.textBox起点.Name = "textBox起点";
-            this.textBox起点.Size = new System.Drawing.Size(265, 19);
-            this.textBox起点.TabIndex = 16;
+            textBox起点.Location = new Point(88, 66);
+            textBox起点.Margin = new Padding(4, 4, 4, 4);
+            textBox起点.Name = "textBox起点";
+            textBox起点.Size = new Size(308, 23);
+            textBox起点.TabIndex = 16;
             // 
             // Label起点
             // 
-            this.Label起点.AutoSize = true;
-            this.Label起点.Location = new System.Drawing.Point(26, 60);
-            this.Label起点.Name = "Label起点";
-            this.Label起点.Size = new System.Drawing.Size(29, 12);
-            this.Label起点.TabIndex = 15;
-            this.Label起点.Text = "起点";
+            Label起点.AutoSize = true;
+            Label起点.Location = new Point(30, 75);
+            Label起点.Margin = new Padding(4, 0, 4, 0);
+            Label起点.Name = "Label起点";
+            Label起点.Size = new Size(31, 15);
+            Label起点.TabIndex = 15;
+            Label起点.Text = "起点";
             // 
             // label6
             // 
-            this.label6.AutoSize = true;
-            this.label6.Location = new System.Drawing.Point(7, 22);
-            this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(62, 12);
-            this.label6.TabIndex = 30;
-            this.label6.Text = "SQL接続先";
+            label6.AutoSize = true;
+            label6.Location = new Point(8, 28);
+            label6.Margin = new Padding(4, 0, 4, 0);
+            label6.Name = "label6";
+            label6.Size = new Size(64, 15);
+            label6.TabIndex = 30;
+            label6.Text = "SQL接続先";
             // 
             // textBoxSQL接続先
             // 
-            this.textBoxSQL接続先.Location = new System.Drawing.Point(75, 15);
-            this.textBoxSQL接続先.Name = "textBoxSQL接続先";
-            this.textBoxSQL接続先.Size = new System.Drawing.Size(260, 19);
-            this.textBoxSQL接続先.TabIndex = 31;
+            textBoxSQL接続先.Location = new Point(88, 19);
+            textBoxSQL接続先.Margin = new Padding(4, 4, 4, 4);
+            textBoxSQL接続先.Name = "textBoxSQL接続先";
+            textBoxSQL接続先.Size = new Size(303, 23);
+            textBoxSQL接続先.TabIndex = 31;
             // 
             // Form1
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 12F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(428, 255);
-            this.Controls.Add(this.textBoxSQL接続先);
-            this.Controls.Add(this.label6);
-            this.Controls.Add(this.textBox状況);
-            this.Controls.Add(this.label5);
-            this.Controls.Add(this.textBox有料時間);
-            this.Controls.Add(this.textBox有料距離);
-            this.Controls.Add(this.label4);
-            this.Controls.Add(this.textBox時間);
-            this.Controls.Add(this.textBox距離);
-            this.Controls.Add(this.label3);
-            this.Controls.Add(this.label2);
-            this.Controls.Add(this.label1);
-            this.Controls.Add(this.button計算実行);
-            this.Controls.Add(this.textBox終点);
-            this.Controls.Add(this.label終点);
-            this.Controls.Add(this.textBox起点);
-            this.Controls.Add(this.Label起点);
-            this.Name = "Form1";
-            this.Text = "Form1";
-            this.ResumeLayout(false);
-            this.PerformLayout();
+            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleMode = AutoScaleMode.Font;
+            ClientSize = new Size(499, 319);
+            Controls.Add(textBoxSQL接続先);
+            Controls.Add(label6);
+            Controls.Add(textBox状況);
+            Controls.Add(label5);
+            Controls.Add(textBox時間);
+            Controls.Add(textBox距離);
+            Controls.Add(label3);
+            Controls.Add(label2);
+            Controls.Add(label1);
+            Controls.Add(button計算実行);
+            Controls.Add(textBox終点);
+            Controls.Add(label終点);
+            Controls.Add(textBox起点);
+            Controls.Add(Label起点);
+            Margin = new Padding(4, 4, 4, 4);
+            Name = "Form1";
+            Text = "Form1";
+            ResumeLayout(false);
+            PerformLayout();
 
         }
 
@@ -219,9 +205,6 @@ namespace lgsCallKeiyuTenDll01
 
         private System.Windows.Forms.TextBox textBox状況;
         private System.Windows.Forms.Label label5;
-        private System.Windows.Forms.TextBox textBox有料時間;
-        private System.Windows.Forms.TextBox textBox有料距離;
-        private System.Windows.Forms.Label label4;
         private System.Windows.Forms.TextBox textBox時間;
         private System.Windows.Forms.TextBox textBox距離;
         private System.Windows.Forms.Label label3;

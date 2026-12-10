@@ -19,8 +19,11 @@ namespace lgsCallKeiyuTenDll01
         {
             InitializeComponent();
             this.textBox起点.Text = "11214";
-
             this.textBox終点.Text = "27201";
+
+            this.textBox起点.Text = "東京都中央区勝どき３丁目１２ー１";
+            this.textBox終点.Text = "大阪市中央区瓦町一丁目6番10号";
+
 
             this.textBoxSQL接続先.Text = @"MR8400K\lgstrksvr"; // 【1】距離計算DB　SQLSDerverインスタンス
             TRKSVR2NETX1.ServerComputerName = this.textBoxSQL接続先.Text;
@@ -37,8 +40,7 @@ namespace lgsCallKeiyuTenDll01
 
             this.textBox距離.Text = "";
             this.textBox時間.Text = "";
-            this.textBox有料距離.Text = "";
-            this.textBox有料時間.Text = "";
+            
             TRKSVR2NETX1.ServerComputerName =  this.textBoxSQL接続先.Text; 
 
             blnCond = TRKSVR2NETX1.lgsServerConnect();
@@ -57,9 +59,7 @@ namespace lgsCallKeiyuTenDll01
                 if (blnKeisanStat == true)
                 {
                     this.textBox距離.Text = string.Format("{0:####0}Km", TRKSVR2NETX1.KyoriM / 1000);  // String.Format(TRKSVR2NETX1.KyoriM / 1000, "####.000km"); 
-                    this.textBox有料距離.Text = string.Format("{0:####0}Km", TRKSVR2NETX1.YuuryouKyoriM / 1000);  // String.Format(TRKSVR2NETX1.KyoriM / 1000, "####.000km"); 
                     this.textBox時間.Text = string.Format("{0:####0}秒", TRKSVR2NETX1.JikanS);  // String.Format(TRKSVR2NETX1.KyoriM / 1000, "####.000km"); 
-                    this.textBox有料時間.Text = string.Format("{0:####0}秒", TRKSVR2NETX1.YuuryouJikanS);  // String.Format(TRKSVR2NETX1.KyoriM / 1000, "####.000km"); 
 
                 }
                 if (blnKeisanStat) this.textBox状況.Text = "true";

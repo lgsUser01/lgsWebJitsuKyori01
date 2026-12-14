@@ -43,8 +43,8 @@ namespace lgsCallMyWebApiHttpClient01
             this.textBox起点.Text = "13102";
             this.textBox終点.Text = "27127";
 
-            this.textBox起点.Text = "東京都中央区勝どき３丁目１２ー１";
-            this.textBox終点.Text = "大阪市中央区瓦町一丁目6番10号";
+            this.textBox起点.Text = "東京都新宿区西新宿2-8-1";
+            this.textBox終点.Text = "大阪府大阪市中央区大手前2丁目1番22号";
 
 
 

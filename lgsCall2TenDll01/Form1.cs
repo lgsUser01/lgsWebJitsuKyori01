@@ -21,8 +21,8 @@ namespace lgsCallKeiyuTenDll01
             this.textBox起点.Text = "11214";
             this.textBox終点.Text = "27201";
 
-            this.textBox起点.Text = "東京都中央区勝どき３丁目１２ー１";
-            this.textBox終点.Text = "大阪市中央区瓦町一丁目6番10号";
+            this.textBox起点.Text = "東京都新宿区西新宿2-8-1";
+            this.textBox終点.Text = "大阪府大阪市中央区大手前2丁目1番22号";
 
 
             this.textBoxSQL接続先.Text = @"MR8400K\lgstrksvr"; // 【1】距離計算DB　SQLSDerverインスタンス

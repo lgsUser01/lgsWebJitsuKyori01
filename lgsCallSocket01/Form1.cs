@@ -32,7 +32,7 @@ namespace lgsCallSocket01
         private void lgsInit01()
         {
             this.textBox送信.Text = "132020035080,13101,27127";
-            this.textBox送信.Text = "132020035080,京都市中京区烏丸通錦小路上ル手洗水町659,名古屋市中区丸の内三丁目22番24号";
+            this.textBox送信.Text = "132020035080,東京都新宿区西新宿2-8-1,大阪府大阪市中央区大手前2丁目1番22号";
 
 
             this.textBox接続先.Text = "192.168.11.23"; /// 【1】接続先IPアドレス

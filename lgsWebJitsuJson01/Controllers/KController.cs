@@ -13,7 +13,7 @@ namespace lgsWebJitsuKyori01.Controllers
         lgsTrkSvr2NETX1.lgsTrkSvr2NETX1 TRKSVR2NETX1 = new lgsTrkSvr2NETX1.lgsTrkSvr2NETX1();
 
         [HttpGet]
-        public ActionResult<Kyori> Get() // public string Get()
+        public ActionResult<List<Kyori>> Get() // public string Get()
         {
             bool blnJoukenExists = Request.Query.ContainsKey("j");
             string? Jouken = blnJoukenExists ? Request.Query["j"].ToString() : null;

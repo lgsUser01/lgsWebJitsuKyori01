@@ -70,16 +70,16 @@ namespace lgsCallMyWebApiHttpClient01
             this.textBoxURL.Text = Url;
 
             // WebApi呼び出し
-            Kyori kyori = await WebApiKyoriMeter(Url);
+            Kyori? kyori = await WebApiKyoriMeter(Url);
 
             // 結果
-            this.textBox距離Meter.Text = kyori.KyoriMeter.ToString();
+            this.textBox距離Meter.Text = kyori?.KyoriMeter.ToString() ?? string.Empty;
 
 
         }
 
 
-        private async Task<Kyori> WebApiKyoriMeter(string Url)
+        private async Task<Kyori?> WebApiKyoriMeter(string Url)
         {
 
             // 【2】プロキシ認証の指定
@@ -90,8 +90,6 @@ namespace lgsCallMyWebApiHttpClient01
             strProxyServer = "";
 
 
-
-            ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls11 | SecurityProtocolType.Tls12;
 
             HttpClientHandler httpClientHandler = new HttpClientHandler();
 
@@ -114,7 +112,7 @@ namespace lgsCallMyWebApiHttpClient01
 
 
 
-            Kyori kyori = null;
+            Kyori? kyori = null;
 
             HttpResponseMessage response = await client.GetAsync(Url);
 
